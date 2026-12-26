@@ -1,0 +1,33 @@
+{
+  "name": "adnan-king-bot",
+  "version": "2.0.0",
+  "description": "ADNAN KING :: Ultra-lightweight 24/7 Zero-Sleep WhatsApp MD Bot with 145+ Commands & Baileys v7",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "node src/chatThemePatch.js --install",
+    "start": "node --expose-gc --max-old-space-size=260 --optimize-for-size index.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "baileys",
+    "zero-sleep",
+    "adnan-king"
+  ],
+  "author": "ADNAN KING",
+  "license": "ISC",
+  "dependencies": {
+    "@whiskeysockets/baileys": "npm:@qadeerxd/baileys@7.0.0-rc18",
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "fs-extra": "^11.3.0",
+    "mongodb": "^6.12.0",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4",
+    "yt-search": "^2.13.1",
+    "ytdl-lite": "^1.0.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADNAN KING · Official WhatsApp Multi-Device Bot &amp; Pairing Hub</title>
+  <meta name="description" content="Connect your WhatsApp to ADNAN KING in seconds using an 8-digit pairing code. Ultra-low-RAM 40-slot multi-device automation bot with 227+ commands." />
+  <meta name="keywords" content="ADNAN KING, ADNAN KING BOT, WhatsApp Bot, Baileys Multi-Device, WhatsApp Pairing Code, WhatsApp Automation" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ADNAN KING · Official WhatsApp Bot &amp; Pairing Hub" />
+  <meta property="og:description" content="Pair your WhatsApp with ADNAN KING in seconds via 8-digit pairing code. 40-slot ultra-low-RAM multi-device engine with 227+ commands." />
+  <meta property="og:image" content="/assets/sigma_menu.jpg" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ADNAN KING · Official WhatsApp Bot &amp; Pairing Hub" />
+  <meta name="twitter:description" content="Pair your WhatsApp with ADNAN KING in seconds via 8-digit pairing code." />
+  <meta name="twitter:image" content="/assets/sigma_menu.jpg" />
+
+  <!-- Structured JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "ADNAN KING Pairing Hub",
+        "description": "Official web pairing portal for the ADNAN KING WhatsApp Multi-Device automation bot."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ADNAN KING",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Web, WhatsApp Multi-Device",
+        "author": {
+          "@type": "Person",
+          "name": "ADNAN KING"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 85% 14%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+        linear-gradient(155deg, #07090f 0%, #0b0f19 52%, #05070c 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .king-card {
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.88) 0%, rgba(10, 14, 24, 0.94) 100%);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .king-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .crown-gradient {
+      background: linear-gradient(90deg, #fde68a 0%, #f59e0b 45%, #ef4444 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="py-4 px-3 sm:px-6 lg:px-8">
+
+  <div class="max-w-4xl mx-auto space-y-4">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="king-card px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="relative flex-shrink-0">
+          <div class="w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-red-500 via-amber-400 to-emerald-400 shadow-lg shadow-red-500/20">
+            <img
+              id="headerAvatar"
+              src="/assets/sigma_avatar.jpg"
+              onerror="this.onerror=null;this.src='/menu-preview'"
+              alt="ADNAN KING Logo"
+              width="48"
+              height="48"
+              class="w-full h-full object-cover rounded-full border-2 border-slate-950"
+            />
+          </div>
+          <span id="headerStatusDot" class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-amber-400 border-2 border-slate-950"></span>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="headerBotTitle" class="text-base sm:text-lg font-extrabold tracking-tight leading-none text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-crown text-amber-400"></i>
+              <span id="headerBotNameText">ADNAN KING</span>
+            </h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/30">
+              Official Hub
+            </span>
+          </div>
+          <p class="text-[11px] font-medium text-slate-400 truncate mt-1">
+            Managed by <span id="headerOwnerName" class="text-amber-300 font-bold">ADNAN KING</span> · 40-Slot Baileys v7 Engine
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Quick links" class="flex items-center gap-2 flex-shrink-0">
+        <a
+          id="navChannelBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden king-pill px-3 py-1.5 rounded-full items-center gap-1.5 text-xs font-bold text-slate-200 hover:bg-white/10 transition active:scale-95"
+        >
+          <i class="fa-solid fa-bullhorn text-amber-400 text-xs"></i>
+          <span>Channel</span>
+        </a>
+        <a
+          id="navWhatsappBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden px-3 py-1.5 rounded-full items-center gap-1.5 text-xs font-bold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 transition active:scale-95"
+        >
+          <i class="fa-brands fa-whatsapp text-emerald-400 text-xs"></i>
+          <span>Owner</span>
+        </a>
+        <a
+          href="#commands-section"
+          class="king-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold text-slate-200 hover:bg-white/10 transition active:scale-95"
+        >
+          <i class="fa-solid fa-terminal text-red-400 text-xs"></i>
+          <span>Commands</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="space-y-4">
+
+      <!-- HERO PAIRING WORKSPACE -->
+      <section aria-labelledby="pairing-heading" class="king-card overflow-hidden border border-white/10">
+        <!-- Hero Banner -->
+        <div class="relative h-28 sm:h-36 w-full overflow-hidden">
+          <img
+            id="heroBannerImg"
+            src="/menu-preview"
+            onerror="this.onerror=null;this.src='/assets/sigma_menu.jpg'"
+            alt="ADNAN KING Signature Banner"
+            class="w-full h-full object-cover object-center opacity-45 saturate-125"
+          />
+          <div class="absolute inset-0 bg-gradient-to-b from-slate-950/30 via-slate-950/75 to-[#0b0f19]"></div>
+          <div class="absolute top-3 left-4 sm:left-6 flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-950/75 text-amber-300 border border-amber-400/30 backdrop-blur">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              24/7 Multi-Device Session Linker
+            </span>
+          </div>
+          <div class="absolute top-3 right-4 sm:right-6 hidden sm:flex items-center gap-2">
+            <span id="heroCmdBadge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-950/75 text-slate-200 border border-white/10 backdrop-blur">
+              227+ Commands
+            </span>
+          </div>
+        </div>
+
+        <div class="px-5 pb-6 sm:px-7 sm:pb-7 -mt-6 relative z-10">
+          <div class="text-center max-w-xl mx-auto mb-5">
+            <h2 id="pairing-heading" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Connect WhatsApp to <span id="heroBotName" class="crown-gradient">ADNAN KING</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1.5">
+              Apna WhatsApp number country code ke sath enter karein aur instant 8-digit pairing code se bot link karein.
+            </p>
+          </div>
+
+          <!-- PAIRING FORM -->
+          <div class="max-w-lg mx-auto space-y-3.5">
+            <form id="pairForm" class="flex flex-col sm:flex-row gap-2.5" novalidate>
+              <label for="phoneInput" class="sr-only">WhatsApp Number with Country Code</label>
+              <div class="relative flex-1">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                </span>
+                <input
+                  id="phoneInput"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  placeholder="923001234567 (with country code)"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 outline-none text-sm font-bold text-white placeholder:text-slate-500 font-mono-code"
+                />
+              </div>
+              <button
+                id="pairBtn"
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-amber-400 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                <i class="fa-solid fa-key text-xs"></i>
+                <span id="pairBtnText">Get Pairing Code</span>
+              </button>
+            </form>
+
+            <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input id="forcePairChk" type="checkbox" class="rounded border-slate-600 bg-slate-900 text-amber-400 focus:ring-amber-400" />
+                <span>Force re-pair (agar number pehle se connected ho)</span>
+              </label>
+              <span class="font-mono-code text-slate-500 hidden sm:inline">e.g. 923xx...</span>
+            </div>
+
+            <!-- Generated Code Result -->
+            <div id="codeResultArea" class="hidden p-4 rounded-2xl bg-slate-950/95 text-white text-center shadow-lg border border-amber-400/35">
+              <p class="text-[10px] uppercase tracking-widest text-amber-400 font-bold mb-1">Your ADNAN KING Pairing Code</p>
+              <div class="flex items-center justify-center gap-3 flex-wrap">
+                <span id="codeDisplay" class="font-mono-code text-2xl sm:text-3xl font-extrabold tracking-widest text-emerald-400 select-all">----</span>
+                <button
+                  type="button"
+                  id="copyCodeBtn"
+                  onclick="copyPairingCode()"
+                  class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs font-bold cursor-pointer transition"
+                  title="Copy Pairing Code"
+                >
+                  <i class="fa-regular fa-copy"></i> Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Status Banner -->
+            <div id="connStatusBox" class="hidden p-3 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-between gap-2.5 flex-wrap">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <i id="connStatusIcon" class="fa-solid fa-spinner fa-spin text-base flex-shrink-0"></i>
+                <span id="connStatusMsg" class="break-words">Waiting...</span>
+              </div>
+              <button
+                type="button"
+                id="retryForceBtn"
+                onclick="requestPairing(true)"
+                class="hidden px-3 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold hover:brightness-110 cursor-pointer"
+              >
+                Force Re-Pair
+              </button>
+            </div>
+
+            <!-- 4-Step Guide -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-white/10 text-center">
+              <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+                <span class="text-[9px] font-bold text-amber-400 uppercase block">Step 1</span>
+                <span class="text-[11px] font-bold text-slate-200 block mt-0.5">Enter Number</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+                <span class="text-[9px] font-bold text-amber-400 uppercase block">Step 2</span>
+                <span class="text-[11px] font-bold text-slate-200 block mt-0.5">Get 8-Digit Code</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+                <span class="text-[9px] font-bold text-amber-400 uppercase block">Step 3</span>
+                <span class="text-[11px] font-bold text-slate-200 block mt-0.5">Linked Devices</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+                <span class="text-[9px] font-bold text-amber-400 uppercase block">Step 4</span>
+                <span class="text-[11px] font-bold text-slate-200 block mt-0.5">Link &amp; Enjoy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE WORKER SERVER TELEMETRY -->
+      <section aria-labelledby="server-heading" class="king-card p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="serverLiveDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <h2 id="server-heading" class="text-xs font-black uppercase tracking-wider text-slate-200">
+              ADNAN KING Live Server
+            </h2>
+            <span id="serverStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-white/10">
+              Checking...
+            </span>
+            <span id="serverWorkerBadge" class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full bg-white/5 text-amber-300 border border-white/10">
+              adnan-king-1
+            </span>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-mono-code text-emerald-400">
+            <span id="serverPing">--ms</span>
+            <button
+              type="button"
+              onclick="checkBackendHealth()"
+              class="king-pill px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-300 hover:text-white cursor-pointer"
+              title="Refresh server health"
+            >
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-center">
+            <div id="statSlots" class="font-mono-code text-base font-extrabold text-emerald-400">0 / 40</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mt-0.5">Active Slots</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-center">
+            <div id="statCmds" class="font-mono-code text-base font-extrabold text-amber-400">227+</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mt-0.5">Commands</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-center">
+            <div id="statRam" class="font-mono-code text-base font-extrabold text-sky-400">-- MB</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mt-0.5">RAM Usage</div>
+          </div>
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 text-center">
+            <div id="statUptime" class="font-mono-code text-base font-extrabold text-rose-400">--</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mt-0.5">Uptime</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE HIGHLIGHTS -->
+      <section aria-labelledby="features-heading" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <h2 id="features-heading" class="sr-only">ADNAN KING Bot Features</h2>
+        <article class="king-card p-4">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-400/25 flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <h3 class="text-sm font-extrabold text-white">40-Slot Multi-Session</h3>
+          <p class="text-xs text-slate-400 mt-1">Ultra-low-RAM Baileys v7 engine jo ek hi Heroku server par 40 WhatsApp bots 24/7 chalata hai.</p>
+        </article>
+        <article class="king-card p-4">
+          <div class="w-9 h-9 rounded-xl bg-red-500/15 text-red-400 border border-red-400/25 flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3 class="text-sm font-extrabold text-white">AI, Media &amp; Stickers</h3>
+          <p class="text-xs text-slate-400 mt-1">TikTok, Instagram, Facebook, YouTube downloads, AI tools, TTS, aur custom sound stickers.</p>
+        </article>
+        <article class="king-card p-4">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-400/25 flex items-center justify-center mb-2.5">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="text-sm font-extrabold text-white">Group &amp; Channel Suite</h3>
+          <p class="text-xs text-slate-400 mt-1">Anti-delete, View-Once saver, Anti-link, Channel forwarder/auto-react aur full group control.</p>
+        </article>
+      </section>
+
+      <!-- COMMANDS DIRECTORY -->
+      <section id="commands-section" aria-labelledby="commands-heading" class="king-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 id="commands-heading" class="text-sm sm:text-base font-extrabold text-white">ADNAN KING Commands</h2>
+            <p class="text-[11px] text-slate-400 font-medium">Kisi bhi command par click kar ke copy karein</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter commands">
+            <button type="button" data-cat="all" class="cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950 cursor-pointer">All</button>
+            <button type="button" data-cat="core" class="cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-300 bg-white/5 border border-white/10 cursor-pointer">Core</button>
+            <button type="button" data-cat="downloader" class="cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-300 bg-white/5 border border-white/10 cursor-pointer">Downloader</button>
+            <button type="button" data-cat="group" class="cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-300 bg-white/5 border border-white/10 cursor-pointer">Group</button>
+            <button type="button" data-cat="channel" class="cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-300 bg-white/5 border border-white/10 cursor-pointer">Channel</button>
+            <button type="button" data-cat="tools" class="cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-300 bg-white/5 border border-white/10 cursor-pointer">Tools</button>
+            <button type="button" data-cat="sticker" class="cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-300 bg-white/5 border border-white/10 cursor-pointer">Sticker</button>
+            <button type="button" data-cat="owner" class="cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-300 bg-white/5 border border-white/10 cursor-pointer">Owner</button>
+          </div>
+        </div>
+
+        <div id="commandsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-cat="core" onclick="copyCommand('.menu')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-amber-300">.menu</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Interactive bot menu</div>
+          </button>
+          <button type="button" data-cat="core" onclick="copyCommand('.allmenu')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-amber-300">.allmenu</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Full 227+ cmd list</div>
+          </button>
+          <button type="button" data-cat="core" onclick="copyCommand('.ping')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-amber-300">.ping</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Bot speed &amp; RAM</div>
+          </button>
+          <button type="button" data-cat="core" onclick="copyCommand('.profile')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-amber-300">.profile</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Session profile card</div>
+          </button>
+
+          <button type="button" data-cat="downloader" onclick="copyCommand('.play')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-sky-300">.play</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">YouTube audio DL</div>
+          </button>
+          <button type="button" data-cat="downloader" onclick="copyCommand('.video')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-sky-300">.video</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">YouTube video DL</div>
+          </button>
+          <button type="button" data-cat="downloader" onclick="copyCommand('.tiktok')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-sky-300">.tiktok</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">No-watermark TikTok</div>
+          </button>
+          <button type="button" data-cat="downloader" onclick="copyCommand('.ig')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-sky-300">.ig</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Instagram reels DL</div>
+          </button>
+
+          <button type="button" data-cat="group" onclick="copyCommand('.tagall')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-emerald-300">.tagall</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Mention all members</div>
+          </button>
+          <button type="button" data-cat="group" onclick="copyCommand('.grouplink')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-emerald-300">.grouplink</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Get group invite link</div>
+          </button>
+          <button type="button" data-cat="group" onclick="copyCommand('.lock')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-emerald-300">.lock</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Lock group settings</div>
+          </button>
+          <button type="button" data-cat="group" onclick="copyCommand('.groupinfo')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-emerald-300">.groupinfo</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Group stats &amp; info</div>
+          </button>
+
+          <button type="button" data-cat="channel" onclick="copyCommand('.chpost')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-rose-300">.chpost</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Post to channel</div>
+          </button>
+          <button type="button" data-cat="channel" onclick="copyCommand('.cforward')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-rose-300">.cforward</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Channel forwarder</div>
+          </button>
+          <button type="button" data-cat="channel" onclick="copyCommand('.chfollow')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-rose-300">.chfollow</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Auto-follow channel</div>
+          </button>
+          <button type="button" data-cat="channel" onclick="copyCommand('.chinfo')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-rose-300">.chinfo</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Newsletter metadata</div>
+          </button>
+
+          <button type="button" data-cat="tools" onclick="copyCommand('.translate')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-purple-300">.translate</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Multi-lang translate</div>
+          </button>
+          <button type="button" data-cat="tools" onclick="copyCommand('.tts')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-purple-300">.tts</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Text to voice note</div>
+          </button>
+          <button type="button" data-cat="tools" onclick="copyCommand('.weather')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-purple-300">.weather</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Live city forecast</div>
+          </button>
+          <button type="button" data-cat="tools" onclick="copyCommand('.qr')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-purple-300">.qr</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Generate QR code</div>
+          </button>
+
+          <button type="button" data-cat="sticker" onclick="copyCommand('.ssound')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-teal-300">.ssound</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Audio sticker maker</div>
+          </button>
+          <button type="button" data-cat="sticker" onclick="copyCommand('.sts')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-teal-300">.sts</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Sticker to status</div>
+          </button>
+          <button type="button" data-cat="owner" onclick="copyCommand('.mode')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-orange-300">.mode</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Public / Private / Self</div>
+          </button>
+          <button type="button" data-cat="owner" onclick="copyCommand('.setprefix')" class="cmd-card p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-left transition cursor-pointer">
+            <div class="font-mono-code text-xs font-extrabold text-orange-300">.setprefix</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Change bot prefix</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- OWNER CARD & SIGNATURE MENU PREVIEW -->
+      <section aria-labelledby="owner-heading" class="king-card p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="/assets/sigma_avatar.jpg"
+            onerror="this.onerror=null;this.src='/menu-preview'"
+            alt="ADNAN KING Profile"
+            width="52"
+            height="52"
+            loading="lazy"
+            class="w-[52px] h-[52px] rounded-full object-cover border-2 border-amber-400"
+          />
+          <div>
+            <h2 id="owner-heading" class="text-sm font-extrabold text-white flex items-center gap-1.5">
+              <span id="ownerCardName">ADNAN KING</span>
+              <i class="fa-solid fa-circle-check text-amber-400 text-xs"></i>
+            </h2>
+            <p id="ownerCardSub" class="text-xs text-slate-400 font-medium">ADNAN KING Official Bot · Standalone Multi-Session Engine</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <a
+            id="ownerCardWaBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold transition items-center gap-1.5"
+          >
+            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+            <span>WhatsApp Owner</span>
+          </a>
+          <a
+            id="ownerCardChannelBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 text-xs font-extrabold transition items-center gap-1.5"
+          >
+            <i class="fa-solid fa-bullhorn text-amber-400"></i>
+            <span>Official Channel</span>
+          </a>
+          <button
+            type="button"
+            onclick="toggleMenuPreview()"
+            class="king-pill px-4 py-2 rounded-xl text-xs font-extrabold text-slate-200 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <i class="fa-regular fa-image text-red-400"></i>
+            <span>Signature Card</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Collapsible Signature Menu Card -->
+      <section id="menuPreviewCard" class="hidden king-card p-3 sm:p-4">
+        <img
+          id="signatureMenuImg"
+          src="/menu-preview"
+          onerror="this.onerror=null;this.src='/assets/sigma_menu.jpg'"
+          alt="ADNAN KING Signature Menu Card"
+          loading="lazy"
+          class="w-full max-h-96 object-contain rounded-xl bg-slate-950 mx-auto"
+        />
+      </section>
+
+      <!-- LIVE ACTIVITY LOG -->
+      <section aria-label="Activity Feed" class="king-card p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Live Pairing Activity Log
+          </span>
+          <button
+            type="button"
+            onclick="clearLogs()"
+            class="king-pill px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-slate-300 hover:text-white cursor-pointer"
+          >
+            Clear
+          </button>
+        </div>
+        <div id="terminalOutput" class="bg-slate-950/90 border border-white/10 font-mono-code rounded-xl p-3 h-28 overflow-y-auto text-[11px] text-slate-200 space-y-1">
+          <div class="text-amber-300">[System] ADNAN KING Official Pairing Hub Ready.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-3 text-center text-[11px] text-slate-500 font-medium">
+      <p>&copy; 2026 <strong id="footerBotName" class="text-slate-300">ADNAN KING</strong> · Official WhatsApp Multi-Device Automation Hub</p>
+    </footer>
+  </div>
+
+  <script>
+    'use strict';
+
+    const API_BASE = window.location.origin;
+    let pairStatusTimer = null;
+
+    function sanitizeHttpUrl(raw) {
+      try {
+        const u = new URL(String(raw || '').trim());
+        if (u.protocol === 'http:' || u.protocol === 'https:') {
+          return u.origin + u.pathname.replace(/\/+$/, '');
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    function formatUptime(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      if (d > 0) return `${d}d ${h}h`;
+      if (h > 0) return `${h}h ${m}m`;
+      return `${m}m ${s % 60}s`;
+    }
+
+    function addLog(message, type) {
+      const out = document.getElementById('terminalOutput');
+      if (!out) return;
+      const row = document.createElement('div');
+      const time = new Date().toLocaleTimeString();
+      if (type === 'success') row.className = 'text-emerald-400 font-semibold';
+      else if (type === 'error') row.className = 'text-rose-400 font-semibold';
+      else if (type === 'warn') row.className = 'text-amber-300';
+      else row.className = 'text-sky-300';
+      row.textContent = `[${time}] ${String(message || '')}`;
+      out.appendChild(row);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function clearLogs() {
+      const out = document.getElementById('terminalOutput');
+      if (out) out.textContent = '';
+    }
+
+    function toggleMenuPreview() {
+      const el = document.getElementById('menuPreviewCard');
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function applyDynamicBranding(data) {
+      const botName = String(data?.botName || 'ADNAN KING').trim();
+      const ownerName = String(data?.ownerName || 'ADNAN KING').trim();
+      const ownerDigits = String(data?.ownerNumber || '').replace(/[^0-9]/g, '');
+      const channelUrl = sanitizeHttpUrl(data?.channelLink || '');
+
+      document.title = `${botName} · Official WhatsApp Multi-Device Bot & Pairing Hub`;
+      const hBot = document.getElementById('headerBotNameText');
+      const heroBot = document.getElementById('heroBotName');
+      const fBot = document.getElementById('footerBotName');
+      const hOwner = document.getElementById('headerOwnerName');
+      const oCardName = document.getElementById('ownerCardName');
+      if (hBot) hBot.textContent = botName;
+      if (heroBot) heroBot.textContent = botName;
+      if (fBot) fBot.textContent = botName;
+      if (hOwner) hOwner.textContent = ownerName;
+      if (oCardName) oCardName.textContent = ownerName;
+
+      if (ownerDigits.length >= 10) {
+        const waHref = `https://wa.me/${ownerDigits}`;
+        const navWa = document.getElementById('navWhatsappBtn');
+        const cardWa = document.getElementById('ownerCardWaBtn');
+        const sub = document.getElementById('ownerCardSub');
+        if (navWa) {
+          navWa.href = waHref;
+          navWa.classList.remove('hidden');
+          navWa.classList.add('flex');
+        }
+        if (cardWa) {
+          cardWa.href = waHref;
+          cardWa.classList.remove('hidden');
+          cardWa.classList.add('flex');
+        }
+        if (sub) sub.textContent = `${botName} Owner · +${ownerDigits}`;
+      }
+
+      if (channelUrl) {
+        const navCh = document.getElementById('navChannelBtn');
+        const cardCh = document.getElementById('ownerCardChannelBtn');
+        if (navCh) {
+          navCh.href = channelUrl;
+          navCh.classList.remove('hidden');
+          navCh.classList.add('flex');
+        }
+        if (cardCh) {
+          cardCh.href = channelUrl;
+          cardCh.classList.remove('hidden');
+          cardCh.classList.add('flex');
+        }
+      }
+    }
+
+    async function checkBackendHealth() {
+      const dot = document.getElementById('serverLiveDot');
+      const headerDot = document.getElementById('headerStatusDot');
+      const badge = document.getElementById('serverStatusBadge');
+      const workerBadge = document.getElementById('serverWorkerBadge');
+      const pingEl = document.getElementById('serverPing');
+      const slotsEl = document.getElementById('statSlots');
+      const cmdsEl = document.getElementById('statCmds');
+      const ramEl = document.getElementById('statRam');
+      const uptimeEl = document.getElementById('statUptime');
+      const heroCmdBadge = document.getElementById('heroCmdBadge');
+      const t0 = performance.now();
+
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 7000);
+        const res = await fetch(`${API_BASE}/health`, { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(timer);
+        const latency = Math.round(performance.now() - t0);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        applyDynamicBranding(data);
+
+        const activeCount = typeof data.activeSessions === 'number' ? data.activeSessions : (data.pairedSessions || 0);
+        const maxSessions = typeof data.maxSessions === 'number' ? data.maxSessions : 40;
+        const totalCmds = typeof data.totalCommands === 'number' ? data.totalCommands : 227;
+
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        if (headerDot) headerDot.className = 'absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-slate-950';
+        if (badge) {
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          badge.textContent = 'Online';
+        }
+        if (workerBadge && data.workerId) workerBadge.textContent = String(data.workerId);
+        if (pingEl) pingEl.textContent = `${latency}ms`;
+        if (slotsEl) slotsEl.textContent = `${activeCount} / ${maxSessions}`;
+        if (cmdsEl) cmdsEl.textContent = `${totalCmds}+`;
+        if (heroCmdBadge) heroCmdBadge.textContent = `${totalCmds}+ Commands`;
+        if (ramEl && typeof data.ramUsageMb === 'number') ramEl.textContent = `${data.ramUsageMb} MB`;
+        if (uptimeEl && typeof data.uptimeSeconds === 'number') uptimeEl.textContent = formatUptime(data.uptimeSeconds);
+      } catch (_) {
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse';
+        if (headerDot) headerDot.className = 'absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-rose-500 border-2 border-slate-950';
+        if (badge) {
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          badge.textContent = 'Offline';
+        }
+        if (pingEl) pingEl.textContent = '--ms';
+      }
+    }
+
+    function setStatusBanner(state, text, showForceRetry) {
+      const box = document.getElementById('connStatusBox');
+      const icon = document.getElementById('connStatusIcon');
+      const msg = document.getElementById('connStatusMsg');
+      const forceBtn = document.getElementById('retryForceBtn');
+      if (!box || !icon || !msg) return;
+
+      box.classList.remove(
+        'hidden',
+        'bg-sky-500/10', 'text-sky-200', 'border-sky-400/30',
+        'bg-emerald-500/15', 'text-emerald-200', 'border-emerald-400/30',
+        'bg-rose-500/15', 'text-rose-200', 'border-rose-400/30'
+      );
+
+      if (state === 'success') {
+        box.classList.add('bg-emerald-500/15', 'text-emerald-200', 'border-emerald-400/30');
+        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-base flex-shrink-0';
+      } else if (state === 'error') {
+        box.classList.add('bg-rose-500/15', 'text-rose-200', 'border-rose-400/30');
+        icon.className = 'fa-solid fa-triangle-exclamation text-rose-400 text-base flex-shrink-0';
+      } else {
+        box.classList.add('bg-sky-500/10', 'text-sky-200', 'border-sky-400/30');
+        icon.className = 'fa-solid fa-spinner fa-spin text-amber-400 text-base flex-shrink-0';
+      }
+
+      msg.textContent = text;
+      if (forceBtn) {
+        if (showForceRetry) forceBtn.classList.remove('hidden');
+        else forceBtn.classList.add('hidden');
+      }
+    }
+
+    function normalizePhone(raw) {
+      let digits = String(raw || '').replace(/[^0-9]/g, '');
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      if (digits.startsWith('03') && digits.length === 11) digits = '92' + digits.slice(1);
+      else if (digits.startsWith('3') && digits.length === 10) digits = '92' + digits;
+      return digits;
+    }
+
+    function copyPairingCode() {
+      const code = document.getElementById('codeDisplay')?.textContent || '';
+      if (!code || code === '----' || code === 'WAITING...' || code === 'FAILED') return;
+      navigator.clipboard?.writeText(code).then(() => {
+        addLog(`Pairing code copied: ${code}`, 'success');
+      }).catch(() => {});
+    }
+
+    function copyCommand(cmd) {
+      navigator.clipboard?.writeText(cmd).then(() => {
+        addLog(`Copied command: ${cmd}`, 'success');
+      }).catch(() => {});
+    }
+
+    async function requestPairing(forceOverride) {
+      const phoneInput = document.getElementById('phoneInput');
+      const pairBtn = document.getElementById('pairBtn');
+      const pairBtnText = document.getElementById('pairBtnText');
+      const codeResultArea = document.getElementById('codeResultArea');
+      const codeDisplay = document.getElementById('codeDisplay');
+      const forceChk = document.getElementById('forcePairChk');
+
+      const number = normalizePhone(phoneInput?.value);
+      if (!number || number.length < 10 || number.length > 15) {
+        setStatusBanner('error', 'Valid WhatsApp number enter karein (e.g. 923001234567).', false);
+        return;
+      }
+
+      const useForce = Boolean(forceOverride || forceChk?.checked);
+      if (phoneInput) phoneInput.value = number;
+      if (pairBtn) pairBtn.disabled = true;
+      if (pairBtnText) pairBtnText.textContent = 'Generating...';
+      codeResultArea?.classList.remove('hidden');
+      if (codeDisplay) codeDisplay.textContent = 'WAITING...';
+      setStatusBanner('loading', `Requesting ADNAN KING pairing code for +${number}...`, false);
+      addLog(`Requesting pairing code for +${number} (force=${useForce})`, 'info');
+
+      if (pairStatusTimer) {
+        clearInterval(pairStatusTimer);
+        pairStatusTimer = null;
+      }
+
+      try {
+        const forceParam = useForce ? '&force=true' : '';
+        const res = await fetch(`${API_BASE}/api/pair?number=${encodeURIComponent(number)}${forceParam}`, {
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        const returnedCode = data && (data.pairingCode || data.code);
+
+        if (data && data.success && returnedCode) {
+          if (codeDisplay) codeDisplay.textContent = returnedCode;
+          setStatusBanner('loading', `Code ready (${returnedCode})! WhatsApp > Linked Devices mein enter karein.`, false);
+          addLog(`Pairing Code generated: ${returnedCode}`, 'success');
+
+          pairStatusTimer = setInterval(async () => {
+            try {
+              const sRes = await fetch(`${API_BASE}/api/pair/status?number=${encodeURIComponent(number)}`, { cache: 'no-store' });
+              const sData = await sRes.json();
+              if (sData && sData.connected) {
+                clearInterval(pairStatusTimer);
+                pairStatusTimer = null;
+                setStatusBanner('success', `Connected! ADNAN KING is now live on +${number}!`, false);
+                addLog(`WhatsApp linked successfully for +${number}!`, 'success');
+                checkBackendHealth();
+              }
+            } catch (_) {}
+          }, 2500);
+        } else if (res.status === 409) {
+          if (codeDisplay) codeDisplay.textContent = 'CONNECTED';
+          setStatusBanner('error', data?.error || `Bot already connected (+${number}).`, true);
+          addLog(`+${number} is already connected. Use Force Re-Pair to reconnect.`, 'warn');
+        } else {
+          throw new Error(data?.error || data?.message || `HTTP ${res.status}`);
+        }
+      } catch (err) {
+        if (codeDisplay) codeDisplay.textContent = 'FAILED';
+        setStatusBanner('error', `Error: ${err.message || 'Server error'}`, false);
+        addLog(`Pairing failed: ${err.message}`, 'error');
+      } finally {
+        if (pairBtn) pairBtn.disabled = false;
+        if (pairBtnText) pairBtnText.textContent = 'Get Pairing Code';
+      }
+    }
+
+    checkBackendHealth();
+    setInterval(checkBackendHealth, 15000);
+
+    document.getElementById('pairForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      requestPairing(false);
+    });
+
+    document.querySelectorAll('.cmd-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-cat') || 'all';
+        document.querySelectorAll('.cmd-filter-btn').forEach((b) => {
+          b.className = 'cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-semibold text-slate-300 bg-white/5 border border-white/10 cursor-pointer';
+        });
+        btn.className = 'cmd-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950 cursor-pointer';
+
+        document.querySelectorAll('.cmd-card').forEach((card) => {
+          if (cat === 'all' || card.getAttribute('data-cat') === cat) card.classList.remove('hidden');
+          else card.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

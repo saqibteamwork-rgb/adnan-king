@@ -1,0 +1,56 @@
+{
+  "name": "adnan-king-bot",
+  "description": "ADNAN KING :: Ultra-lightweight 24/7 Zero-Sleep WhatsApp MD Bot with 145+ Commands & Baileys v7",
+  "keywords": [
+    "whatsapp",
+    "baileys",
+    "zero-sleep",
+    "adnan-king"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "env": {
+    "APP_URL": {
+      "description": "Public URL of this Heroku app (e.g. https://your-app-name.herokuapp.com) for 24/7 self-ping keepalive",
+      "required": false
+    },
+    "MONGODB_URI": {
+      "description": "MongoDB Atlas connection string for persistent session backup across dyno restarts (optional)",
+      "required": false
+    },
+    "BOT_NAME": {
+      "description": "Name of your bot",
+      "required": false,
+      "value": "ADNAN KING"
+    },
+    "OWNER_NAME": {
+      "description": "Name of bot owner",
+      "required": false,
+      "value": "ADNAN KING"
+    },
+    "OWNER_NUMBER": {
+      "description": "Phone number of bot owner (e.g. 923001234567)",
+      "required": false,
+      "value": ""
+    },
+    "NEWSLETTER_JID": {
+      "description": "WhatsApp Channel JID for the View Channel forward badge (e.g. 120363431913895899@newsletter)",
+      "required": false,
+      "value": ""
+    },
+    "CHANNEL_NAME": {
+      "description": "Channel title displayed on View Channel forward badge",
+      "required": false,
+      "value": "ADNAN KING"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  }
+}
