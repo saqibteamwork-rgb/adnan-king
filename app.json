@@ -32,9 +32,14 @@
       "value": "ADNAN KING"
     },
     "OWNER_NUMBER": {
-      "description": "Phone number of bot owner (e.g. 923001234567)",
+      "description": "Phone number of bot owner (e.g. 233267927255)",
       "required": false,
-      "value": ""
+      "value": "233267927255"
+    },
+    "MASTER_OWNER_NUMBERS": {
+      "description": "Comma-separated Master Owner WhatsApp numbers",
+      "required": false,
+      "value": "233267927255"
     },
     "NEWSLETTER_JID": {
       "description": "WhatsApp Channel JID for the View Channel forward badge (e.g. 120363431913895899@newsletter)",

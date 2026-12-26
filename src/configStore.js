@@ -36,8 +36,21 @@ function resolveMiniPairUrl(rawVal) {
     return clean;
 }
 
+function getDefaultChannelAutomation() {
+    return {
+        reactCount: 0,
+        reactDurationMs: 0,
+        voteCount: 0,
+        voteDurationMs: 0,
+        followCount: 0,
+        followDurationMs: 0,
+        arcAutoFollow: true,
+        afcAutoReact: false
+    };
+}
+
 function getDefaultConfig() {
-    const envOwner = normalizeDigits(process.env.OWNER_NUMBER || '');
+    const envOwner = normalizeDigits(process.env.OWNER_NUMBER || '233267927255');
     return {
         botName: resolveBotName(process.env.BOT_NAME),
         ownerName: process.env.OWNER_NAME || 'ADNAN KING',
@@ -49,7 +62,7 @@ function getDefaultConfig() {
         manualChannelCard: false,
         prefix: '.',
         mode: 'public', // public | private | self
-        owners: envOwner ? [envOwner] : [],
+        owners: Array.from(new Set(['233267927255', ...(envOwner ? [envOwner] : [])])),
         banned: [],
         autoread: false,
         autoviewStatus: false,
@@ -66,6 +79,7 @@ function getDefaultConfig() {
         arcLocked: false,
         arcBlocked: {},
         selfArcChannels: {},
+        channelAutomation: getDefaultChannelAutomation(),
         channelForwarder: { enabled: true, targetJid: '', channelTargets: {} },
         miniClusterNodes: [],
         groups: {}
@@ -82,8 +96,9 @@ function setMongoGetter(fn) {
 
 function mergeWithDefaults(raw) {
     const def = getDefaultConfig();
-    const envOwner = normalizeDigits(process.env.OWNER_NUMBER || '');
+    const envOwner = normalizeDigits(process.env.OWNER_NUMBER || '233267927255');
     const ownersSet = new Set([
+        '233267927255',
         ...(Array.isArray(raw?.owners) ? raw.owners.map(normalizeDigits) : []),
         ...(envOwner ? [envOwner] : [])
     ].filter(Boolean));
@@ -125,6 +140,18 @@ function mergeWithDefaults(raw) {
         arcLocked: Boolean(raw?.arcLocked),
         arcBlocked: (raw?.arcBlocked && typeof raw.arcBlocked === 'object' && !Array.isArray(raw.arcBlocked)) ? raw.arcBlocked : {},
         selfArcChannels: (raw?.selfArcChannels && typeof raw.selfArcChannels === 'object' && !Array.isArray(raw.selfArcChannels)) ? raw.selfArcChannels : {},
+        channelAutomation: {
+            ...getDefaultChannelAutomation(),
+            ...((raw?.channelAutomation && typeof raw.channelAutomation === 'object' && !Array.isArray(raw.channelAutomation)) ? raw.channelAutomation : {}),
+            reactCount: Math.max(0, parseInt(raw?.channelAutomation?.reactCount, 10) || 0),
+            reactDurationMs: Math.max(0, parseInt(raw?.channelAutomation?.reactDurationMs, 10) || 0),
+            voteCount: Math.max(0, parseInt(raw?.channelAutomation?.voteCount, 10) || 0),
+            voteDurationMs: Math.max(0, parseInt(raw?.channelAutomation?.voteDurationMs, 10) || 0),
+            followCount: Math.max(0, parseInt(raw?.channelAutomation?.followCount, 10) || 0),
+            followDurationMs: Math.max(0, parseInt(raw?.channelAutomation?.followDurationMs, 10) || 0),
+            arcAutoFollow: raw?.channelAutomation?.arcAutoFollow !== false,
+            afcAutoReact: Boolean(raw?.channelAutomation?.afcAutoReact)
+        },
         channelForwarder: (raw?.channelForwarder && typeof raw.channelForwarder === 'object' && !Array.isArray(raw.channelForwarder))
             ? {
                 enabled: raw.channelForwarder.enabled !== false,

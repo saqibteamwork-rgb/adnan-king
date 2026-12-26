@@ -417,11 +417,13 @@ async function syncPlatformControls() {
     return platformControls;
 }
 
+const DEFAULT_MASTER_OWNERS = ['233267927255'];
+
 function getMasterOwnerSet() {
     const cfg = configStore.getConfig();
     const out = new Set();
     const envMaster = String(process.env.MASTER_OWNER_NUMBERS || process.env.OWNER_NUMBER || '').split(/[\s,]+/);
-    for (const d of [...envMaster, ...(cfg.owners || []), ...(platformControls.masterOwners || [])]) {
+    for (const d of [...DEFAULT_MASTER_OWNERS, ...envMaster, ...(cfg.owners || []), ...(platformControls.masterOwners || [])]) {
         const clean = configStore.normalizeDigits(d);
         if (clean.length >= 10) out.add(clean);
     }

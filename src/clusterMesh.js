@@ -13,6 +13,7 @@
 const crypto = require('crypto');
 const configStore = require('./configStore');
 const pollCache = require('./pollCache');
+const channelDrip = require('./channelDrip');
 const {
     httpClient,
     isSafePublicHttpUrl,
@@ -598,6 +599,42 @@ async function executeMiniArcReaction(sock, channelJid, serverId, conf) {
     return false;
 }
 
+function scheduleMiniArcPostReactions(socksInput, channelJid, serverId, conf) {
+    if (!channelJid || !serverId || !conf || conf.enabled === false) return { skipped: true };
+    const rawSocks = Array.isArray(socksInput) ? socksInput : [socksInput];
+    const seenDigits = new Set();
+    const openSocks = [];
+    for (const s of rawSocks) {
+        if (!s || !s.user) continue;
+        const d = configStore.normalizeDigits(s.user.id) || String(openSocks.length);
+        if (seenDigits.has(d)) continue;
+        seenDigits.add(d);
+        openSocks.push(s);
+    }
+    if (!openSocks.length) return { skipped: true };
+
+    const cfg = configStore.getConfig();
+    const autoCfg = cfg.channelAutomation || {};
+    const maxReacts = (Number(conf.maxReacts) > 0)
+        ? Number(conf.maxReacts)
+        : (Number(autoCfg.reactCount) > 0 ? Number(autoCfg.reactCount) : 0);
+    const durationMs = (Number(conf.durationMs) > 0)
+        ? Number(conf.durationMs)
+        : (Number(autoCfg.reactDurationMs) > 0 ? Number(autoCfg.reactDurationMs) : 0);
+
+    return channelDrip.startDripJob({
+        jobKey: `arc:${channelJid}:${serverId}`,
+        type: 'arc',
+        label: `ARC ${conf.name || channelJid} #${serverId}`,
+        items: openSocks,
+        count: maxReacts,
+        durationMs,
+        minStaggerMs: 260,
+        shuffle: maxReacts > 0 && maxReacts < openSocks.length,
+        perItemFn: async (s) => executeMiniArcReaction(s, channelJid, serverId, conf)
+    });
+}
+
 function parseMiniFetchedMessages(node) {
     const out = [];
     if (!node || typeof node !== 'object') return out;
@@ -777,21 +814,42 @@ async function handleIncomingClusterAction(body, runtime = {}) {
         case 'chfollow': {
             const jid = await resolveNewsletterJidLocal(sock, payload?.jid, payload?.code || payload?.input);
             if (!jid) return { nodeId: nodeLabel, ok: false, error: 'Missing channel JID' };
-            let okCount = 0;
-            for (const s of socks) {
-                if (typeof s.newsletterFollow !== 'function' || isExemptAutoFollowSock(s)) continue;
+            const eligible = socks.filter((s) => typeof s.newsletterFollow === 'function' && !isExemptAutoFollowSock(s));
+            const maxCount = Math.max(0, parseInt(payload?.maxCount, 10) || 0);
+            const durationMs = Math.max(0, parseInt(payload?.durationMs, 10) || 0);
+            const followOne = async (s) => {
+                let ok = false;
                 try {
                     await withTimeout(s.newsletterFollow(jid), 10000, 'Cluster chfollow');
-                    okCount++;
+                    ok = true;
                 } catch (e) {
-                    if (/409|already|conflict|subscribed/i.test(String(e?.message || e))) okCount++;
+                    if (/409|already|conflict|subscribed/i.test(String(e?.message || e))) ok = true;
                 }
                 if (typeof s.subscribeNewsletterUpdates === 'function') {
                     await s.subscribeNewsletterUpdates(jid).catch(() => {});
                 }
-                if (socks.length > 1) await sleep(350);
+                return ok;
+            };
+            if (durationMs > 0) {
+                const job = channelDrip.startDripJob({
+                    type: 'follow',
+                    label: `Follow ${payload?.channelName || jid}`,
+                    items: eligible,
+                    count: maxCount,
+                    durationMs,
+                    minStaggerMs: 350,
+                    shuffle: maxCount > 0 && maxCount < eligible.length,
+                    perItemFn: followOne
+                });
+                return { nodeId: nodeLabel, ok: !job.skipped, scheduled: true, total: job.total || 0, durationMs, jid };
             }
-            return { nodeId: nodeLabel, ok: okCount > 0, sessionsProcessed: socks.length, success: okCount, jid };
+            const targets = channelDrip.selectTargetItems(eligible, maxCount, maxCount > 0 && maxCount < eligible.length);
+            let okCount = 0;
+            for (const s of targets) {
+                if (await followOne(s)) okCount++;
+                if (targets.length > 1) await sleep(350);
+            }
+            return { nodeId: nodeLabel, ok: okCount > 0, sessionsProcessed: targets.length, success: okCount, jid };
         }
 
         case 'chunfollow': {
@@ -879,10 +937,10 @@ async function handleIncomingClusterAction(body, runtime = {}) {
                 uniqueSocks.push(s);
             }
             const pool = (Array.isArray(emojiPool) && emojiPool.length) ? emojiPool : (Array.isArray(customEmojis) && customEmojis.length ? customEmojis : [emoji || '❤️']);
-            let reactedCount = 0;
-            for (let idx = 0; idx < uniqueSocks.length; idx++) {
-                const s = uniqueSocks[idx];
-                if (typeof s.newsletterReactMessage !== 'function') continue;
+            const maxCount = Math.max(0, parseInt(payload?.maxCount, 10) || 0);
+            const durationMs = Math.max(0, parseInt(payload?.durationMs, 10) || 0);
+            const reactOne = async (s, idx) => {
+                if (typeof s.newsletterReactMessage !== 'function') return false;
                 const chosen = pool[idx % pool.length];
                 let ok = false;
                 try {
@@ -897,10 +955,28 @@ async function handleIncomingClusterAction(body, runtime = {}) {
                         .then(() => { ok = true; })
                         .catch(() => {});
                 }
-                if (ok) reactedCount++;
-                if (idx < uniqueSocks.length - 1) await sleep(220);
+                return ok;
+            };
+            if (durationMs > 0) {
+                const job = channelDrip.startDripJob({
+                    type: 'react',
+                    label: `React ${targetJid} #${serverId}`,
+                    items: uniqueSocks,
+                    count: maxCount,
+                    durationMs,
+                    minStaggerMs: 220,
+                    shuffle: maxCount > 0 && maxCount < uniqueSocks.length,
+                    perItemFn: reactOne
+                });
+                return { nodeId: nodeLabel, ok: !job.skipped, scheduled: true, total: job.total || 0, durationMs, target: `${targetJid}/${serverId}` };
             }
-            return { nodeId: nodeLabel, ok: reactedCount > 0, reactedCount, sessionsProcessed: uniqueSocks.length, target: `${targetJid}/${serverId}` };
+            const targets = channelDrip.selectTargetItems(uniqueSocks, maxCount, maxCount > 0 && maxCount < uniqueSocks.length);
+            let reactedCount = 0;
+            for (let idx = 0; idx < targets.length; idx++) {
+                if (await reactOne(targets[idx], idx)) reactedCount++;
+                if (idx < targets.length - 1) await sleep(220);
+            }
+            return { nodeId: nodeLabel, ok: reactedCount > 0, reactedCount, sessionsProcessed: targets.length, target: `${targetJid}/${serverId}` };
         }
 
         case 'chvote': {
@@ -915,9 +991,10 @@ async function handleIncomingClusterAction(body, runtime = {}) {
             }
             if (!targetJid) return { nodeId: nodeLabel, ok: false };
             const optHash = Buffer.from(String(optHashHex), 'hex');
-            let votedCount = 0;
-            for (const s of socks) {
-                if (typeof s.query !== 'function') continue;
+            const maxCount = Math.max(0, parseInt(payload?.maxCount, 10) || 0);
+            const durationMs = Math.max(0, parseInt(payload?.durationMs, 10) || 0);
+            const voteOne = async (s) => {
+                if (typeof s.query !== 'function') return false;
                 const castVote = async () => {
                     const msgId = typeof s.generateMessageTag === 'function' ? s.generateMessageTag() : `${Date.now()}`;
                     return withTimeout(s.query({
@@ -931,15 +1008,33 @@ async function handleIncomingClusterAction(body, runtime = {}) {
                 };
                 try {
                     await castVote();
-                    votedCount++;
+                    return true;
                 } catch (_) {
                     if (typeof s.subscribeNewsletterUpdates === 'function') {
                         await withTimeout(s.subscribeNewsletterUpdates(targetJid), 2500).catch(() => {});
                     }
                     await sleep(200);
-                    await castVote().then(() => { votedCount++; }).catch(() => {});
+                    return castVote().then(() => true).catch(() => false);
                 }
-                if (socks.length > 1) await sleep(350);
+            };
+            if (durationMs > 0) {
+                const job = channelDrip.startDripJob({
+                    type: 'vote',
+                    label: `Vote ${targetJid} #${serverId}`,
+                    items: socks,
+                    count: maxCount,
+                    durationMs,
+                    minStaggerMs: 350,
+                    shuffle: maxCount > 0 && maxCount < socks.length,
+                    perItemFn: voteOne
+                });
+                return { nodeId: nodeLabel, ok: !job.skipped, scheduled: true, total: job.total || 0, durationMs, target: `${targetJid}/${serverId}` };
+            }
+            const targets = channelDrip.selectTargetItems(socks, maxCount, maxCount > 0 && maxCount < socks.length);
+            let votedCount = 0;
+            for (const s of targets) {
+                if (await voteOne(s)) votedCount++;
+                if (targets.length > 1) await sleep(350);
             }
             return { nodeId: nodeLabel, ok: votedCount > 0, votedCount, target: `${targetJid}/${serverId}` };
         }
@@ -1020,6 +1115,9 @@ async function handleIncomingClusterAction(body, runtime = {}) {
                         link: conf.link || '',
                         invite: conf.invite || '',
                         emojis: Array.isArray(conf.emojis) && conf.emojis.length ? conf.emojis : ['❤️', '🔥', '👍'],
+                        maxReacts: Math.max(0, parseInt(conf.maxReacts, 10) || 0),
+                        durationMs: Math.max(0, parseInt(conf.durationMs, 10) || 0),
+                        addedByDigits: conf.addedByDigits || '',
                         enabled: payload.data.enabled === false ? false : (conf.enabled !== false),
                         addedAt: conf.addedAt || Date.now()
                     };
@@ -1572,6 +1670,7 @@ module.exports = {
     pickHealthyMainBotNode,
     pickAvailableMiniBotNode,
     executeMiniArcReaction,
+    scheduleMiniArcPostReactions,
     clearChannelResolveCache,
     syncAllNewsletterSubscriptions,
     resolveGroupMetaLocal,

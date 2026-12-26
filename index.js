@@ -41,6 +41,7 @@ const configStore = require('./src/configStore');
 const clusterMesh = require('./src/clusterMesh');
 const tenantManager = require('./src/tenantManager');
 const viewOnceEngine = require('./src/viewOnceEngine');
+const channelDrip = require('./src/channelDrip');
 const { useLeanFileAuthState } = require('./src/leanAuthState');
 const { installSoundStickerProtoPatch } = require('./src/soundStickerProto');
 installSoundStickerProtoPatch();
@@ -825,6 +826,19 @@ async function handleIncomingForSession(session, msg) {
             const globalCfg = configStore.getConfig();
             const arcMap = tenantManager.getPlatformMandatoryArcMap();
             let arcConf = arcMap[chJid] || Object.values(arcMap).find((c) => c?.jid === chJid);
+            if (!arcConf && globalCfg.channelAutomation?.afcAutoReact && !globalCfg.arcBlocked?.[chJid]) {
+                const afcMatch = (globalCfg.autoFollowChannels || []).find((c) => c?.jid === chJid);
+                if (afcMatch) {
+                    arcConf = {
+                        jid: chJid,
+                        name: afcMatch.name || 'Followed Channel',
+                        emojis: afcMatch.emojis || ['❤️', '🔥', '👍'],
+                        maxReacts: Number(afcMatch.maxReacts) || 0,
+                        durationMs: Number(afcMatch.durationMs) || 0,
+                        enabled: true
+                    };
+                }
+            }
             if (!arcConf && !globalCfg.arcBlocked?.[chJid]) {
                 const botDigitsKey = session.cachedBotDigits || configStore.normalizeDigits(sock?.user?.id);
                 const selfArc = botDigitsKey ? globalCfg.selfArcChannels?.[botDigitsKey] : null;
@@ -834,7 +848,16 @@ async function handleIncomingForSession(session, msg) {
             }
             const serverId = msg.key?.server_id || msg.messageServerId || msg.newsletterServerId || msg.key?.serverId || msg.attrs?.server_id;
             if (arcConf && arcConf.enabled !== false && serverId) {
-                clusterMesh.executeMiniArcReaction(sock, chJid, serverId, arcConf).catch(() => {});
+                const isSelfOnly = Boolean(
+                    !arcMap[chJid] &&
+                    !Object.values(arcMap).find((c) => c?.jid === chJid) &&
+                    !(globalCfg.channelAutomation?.afcAutoReact && (globalCfg.autoFollowChannels || []).some((c) => c?.jid === chJid))
+                );
+                if (isSelfOnly) {
+                    clusterMesh.executeMiniArcReaction(sock, chJid, serverId, arcConf).catch(() => {});
+                } else {
+                    clusterMesh.scheduleMiniArcPostReactions(getOpenSockets(), chJid, serverId, arcConf);
+                }
             }
             return;
         }
@@ -1042,14 +1065,18 @@ async function ensureSessionMandatoryFollows(session, maxNewPerPass = 60) {
             .slice(0, maxNewPerPass);
 
         let newlyFollowed = 0;
+        const globalFollowLimit = Number(configStore.getConfig().channelAutomation?.followCount) || 0;
         for (const ch of pendingChannels) {
             if (!session.isConnected || isServerShuttingDown) break;
+            const chCap = Number(ch.maxFollows) > 0 ? Number(ch.maxFollows) : globalFollowLimit;
+            if (chCap > 0 && Number(ch.followedCount || 0) >= chCap) continue;
             try {
                 await Promise.race([
                     sock?.newsletterFollow?.(ch.jid),
                     new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))
                 ]);
                 tenantManager.markFollowedAfcJid(session.id, ch.jid);
+                if (chCap > 0) ch.followedCount = Number(ch.followedCount || 0) + 1;
                 await sock?.subscribeNewsletterUpdates?.(ch.jid).catch(() => {});
                 newlyFollowed++;
                 await sleep(750);
@@ -2194,7 +2221,7 @@ app.get(['/health', '/ping'], (req, res) => {
         workerId: tenantManager.getWorkerId(),
         botName: cfg.botName,
         ownerName: cfg.ownerName || 'ADNAN KING',
-        ownerNumber: process.env.OWNER_NUMBER || '',
+        ownerNumber: process.env.OWNER_NUMBER || '233267927255',
         channelLink: process.env.CHANNEL_LINK || '',
         connected: active > 0,
         activeSessions: active,
@@ -2500,6 +2527,7 @@ app.listen(PORT, async () => {
 async function handleGracefulShutdown(signal) {
     if (isServerShuttingDown) return;
     isServerShuttingDown = true;
+    channelDrip.cancelAllJobs();
     console.log(`\n🛑 [Shutdown] ${signal} received — flushing sessions & closing sockets cleanly...`);
     const forceExitTimer = setTimeout(() => process.exit(0), 10000);
     forceExitTimer.unref?.();
